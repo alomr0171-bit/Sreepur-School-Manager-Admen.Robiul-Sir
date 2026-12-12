@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>শ্রীপুর প্রসন্ন একাডেমি – স্মার্ট স্কুল ম্যানেজার</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<style>
+:root{--b:#1565c0;--d:#0d47a1;--bg:#eef3fb;--c:#fff;--t:#1b2733;--g:#2e7d32;--r:#c62828;--o:#ef6c00}
+@media(prefers-color-scheme:dark){:root{--bg:#121820;--c:#1c2530;--t:#e6edf5}}
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Noto Sans Bengali',Kalpurush,sans-serif;background:var(--bg);color:var(--t)}
+header{background:linear-gradient(135deg,var(--d),var(--b));color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;border-radius:50%;background:#fff;color:var(--d);display:grid;place-items:center;font-weight:700;font-size:22px}
+header h1{margin:0;font-size:19px}header small{opacity:.85}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px;background:var(--c);position:sticky;top:0;z-index:5;box-shadow:0 2px 6px #0002}
+nav button{flex:none;border:0;background:var(--bg);color:var(--t);padding:9px 14px;border-radius:20px;font:inherit;cursor:pointer}
+nav button.on{background:var(--b);color:#fff}
+main{max-width:1000px;margin:auto;padding:12px}
+.card{background:var(--c);border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px #0002}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{border-radius:12px;padding:14px;color:#fff;text-align:center}.tile b{font-size:26px;display:block}
+input,select,textarea{font:inherit;padding:8px;border:1px solid #8896;border-radius:8px;background:var(--c);color:var(--t);max-width:100%}
+.btn{border:0;background:var(--b);color:#fff;padding:8px 14px;border-radius:8px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.g{background:var(--g)}.btn.r{background:var(--r)}.btn.o{background:var(--o)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+table{width:100%;border-collapse:collapse}td,th{padding:7px;border-bottom:1px solid #8884;text-align:left}
+.ov{overflow-x:auto}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px}
+.m{padding:10px 4px;border-radius:10px;text-align:center;cursor:pointer;border:2px solid var(--r);color:var(--r);font-weight:600}
+.m.p{background:var(--g);border-color:var(--g);color:#fff}.m small{display:block;font-weight:400}
+.due{border:2px dashed var(--r);background:#c6282812;border-radius:12px;padding:14px}.due b{color:var(--r);font-size:24px}
+.pr{padding:3px 10px;border-radius:12px;font-size:13px;color:#fff}
+.ids{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.id{width:250px;border-radius:14px;overflow:hidden;background:#fff;color:#111;border:1px solid #888;text-align:center;padding-bottom:10px}
+.id .h{background:linear-gradient(135deg,var(--d),var(--b));color:#fff;padding:8px;font-size:14px;font-weight:700}
+.id .av{width:64px;height:64px;border-radius:50%;background:#bbdefb;color:var(--d);font-size:28px;font-weight:700;display:grid;place-items:center;margin:8px auto}
+.id .q{display:flex;justify-content:center;margin:6px}.id p{margin:2px;font-size:13px}
+@media print{header,nav,.np{display:none!important}body{background:#fff}.card{box-shadow:none}}
+</style></head><body>
+<header><div class="logo">শ্র</div><div><h1>শ্রীপুর প্রসন্ন একাডেমি</h1><small>চৌদ্দগ্রাম, কুমিল্লা • স্মার্ট স্কুল ম্যানেজার<br>অ্যাডমিন: রবিউল স্যার</small></div></header>
+<nav id="nav"></nav><main id="app"></main>
+<script>
+const MON=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const TABS=[['d','🏠 ড্যাশবোর্ড'],['s','👨‍🎓 শিক্ষার্থী'],['a','✅ হাজিরা'],['q','📷 স্ক্যান হাজিরা'],['f','💰 বেতন'],['due','⚠️ বকেয়া'],['m','💬 মেসেজ'],['i','🪪 আইডি কার্ড']];
+const CH=['জরিমানা','পরীক্ষা ফি','ভর্তি ফি','রেজিস্ট্রার ফি','অন্যান্য'];
+const bn=n=>Number(n).toLocaleString('bn-BD');
+const now0=new Date(),today=now0.getFullYear()+'-'+String(now0.getMonth()+1).padStart(2,'0')+'-'+String(now0.getDate()).padStart(2,'0'),cm=now0.getMonth();
+let D={st:[],att:{}};try{D=JSON.parse(localStorage.getItem('sp2')||'')||D}catch(e){}
+const save=()=>{try{localStorage.setItem('sp2',JSON.stringify(D))}catch(e){}};
+let tab='d',sel=null,ic='সব';
+const $=s=>document.getElementById(s);
+const S=id=>D.st.find(x=>x.id==id);
+function dues(s){const mo=[];for(let i=0;i<=cm;i++)if(!s.pm.includes(i))mo.push(i);
+ const c=s.ch.filter(x=>!x.p);return{mo,c,tot:mo.length*s.mf+c.reduce((a,x)=>a+x.amt,0)}}
+const wa=(p,t)=>'https://wa.me/88'+p+'?text='+encodeURIComponent(t);
+const sms=(p,t)=>'sms:'+p+'?body='+encodeURIComponent(t);
+const links=(p,t)=>`<a class="btn g" href="${sms(p,t)}">SMS</a> <a class="btn" href="${wa(p,t)}" target="_blank">WhatsApp</a>`;
+const dmsg=s=>{const d=dues(s);return `শ্রীপুর প্রসন্ন একাডেমি: প্রিয় অভিভাবক, আপনার সন্তান ${s.name} (শ্রেণি ${s.cls}, রোল ${s.roll}) এর বকেয়া: ${d.mo.map(i=>MON[i]).join(', ')||'কোনো মাস নয়'}${d.c.length?'; '+d.c.map(x=>x.t+' '+x.amt+'৳').join(', '):''}। মোট ${d.tot} টাকা। অনুগ্রহ করে পরিশোধ করুন।`};
+function nav(){$('nav').innerHTML=TABS.map(t=>`<button class="${tab==t[0]?'on':''}" onclick="tab='${t[0]}';R()">${t[1]}</button>`).join('')}
+function R(){stopScan();nav();$('app').innerHTML=V[tab]();if(tab=='i')setTimeout(qr,30)}
+const V={
+d(){const p=Object.values(D.att[today]||{}).filter(x=>x=='P').length,a=Object.values(D.att[today]||{}).filter(x=>x=='A').length;
+ const td=D.st.reduce((x,s)=>x+dues(s).tot,0);
+ return `<div class="tiles"><div class="tile" style="background:#1565c0"><b>${bn(D.st.length)}</b>মোট শিক্ষার্থী</div><div class="tile" style="background:#2e7d32"><b>${bn(p)}</b>আজ উপস্থিত</div><div class="tile" style="background:#ef6c00"><b>${bn(a)}</b>আজ অনুপস্থিত</div><div class="tile" style="background:#c62828"><b>${bn(td)}৳</b>মোট বকেয়া</div></div>
+ <div class="card" style="margin-top:12px">আজকের তারিখ: <b>${today}</b><br>নিচের ট্যাব থেকে হাজিরা, বেতন, বকেয়া, মেসেজ ও স্মার্ট আইডি কার্ড ব্যবহার করুন। সব তথ্য এই ব্রাউজারেই সংরক্ষিত থাকে।</div>`},
+s(){return `<div class="card"><h3>নতুন শিক্ষার্থী</h3><div class="row"><input id="n" placeholder="নাম"><select id="c">${['৬','৭','৮','৯','১০'].map(x=>`<option>${x}</option>`).join('')}</select><input id="r" type="number" placeholder="রোল" style="width:80px"><input id="p" placeholder="অভিভাবকের মোবাইল"><input id="f" type="number" placeholder="মাসিক বেতন" style="width:120px"><label class="btn g">📷 ছবি<input type="file" accept="image/*" hidden onchange="pickImg(this,d=>{pend=d;this.parentNode.firstChild.textContent='✔ ছবি নেওয়া হয়েছে '})"></label><button class="btn" onclick="addS()">যোগ করুন</button></div></div>
+ <div class="card ov"><table><tr><th>রোল</th><th>নাম</th><th>শ্রেণি</th><th>মোবাইল</th><th>বেতন</th><th></th></tr>${D.st.map(s=>`<tr><td>${s.roll}</td><td>${th(s)} ${s.name}</td><td>${s.cls}</td><td>${s.ph}</td><td>${s.mf}৳</td><td><label class="btn g">📷 ছবি<input type="file" accept="image/*" hidden onchange="pickImg(this,d=>{S(${s.id}).img=d;save();R()})"></label> <button class="btn r" onclick="delS(${s.id})">মুছুন</button></td></tr>`).join('')}</table></div>`},
+a(){const at=D.att[today]||{};
+ return `<div class="card ov"><h3>হাজিরা – ${today}</h3><table>${D.st.map(s=>{const v=at[s.id];const t=`শ্রীপুর প্রসন্ন একাডেমি: আপনার সন্তান ${s.name} আজ ${v=='A'?'অনুপস্থিত':v=='L'?'ছুটিতে':'উপস্থিত'} আছে।`;
+ return `<tr><td>${s.roll}. ${s.name}</td><td><button class="btn ${v=='P'?'g':''}" onclick="at(${s.id},'P')">উপস্থিত</button> <button class="btn ${v=='A'?'r':''}" onclick="at(${s.id},'A')">অনুপস্থিত</button> <button class="btn ${v=='L'?'o':''}" onclick="at(${s.id},'L')">ছুটি</button></td><td>${v?links(s.ph,t):''}</td></tr>`}).join('')}</table>
+ <div class="row"><button class="btn g" onclick="allP()">সবাইকে উপস্থিত</button></div></div>`},
+f(){if(!sel&&D.st[0])sel=D.st[0].id;const s=S(sel);if(!s)return'<div class="card">আগে শিক্ষার্থী যোগ করুন</div>';const d=dues(s);
+ const paid=s.pm.length*s.mf+s.ch.filter(x=>x.p).reduce((a,x)=>a+x.amt,0);
+ return `<div class="card"><div class="row"><select onchange="sel=this.value;R()">${D.st.map(x=>`<option value="${x.id}" ${x.id==sel?'selected':''}>${x.roll}. ${x.name} (${x.cls})</option>`).join('')}</select> মাসিক বেতন: <input type="number" value="${s.mf}" style="width:90px" onchange="S(${s.id}).mf=+this.value;save();R()">৳</div>
+ <h3>মাসিক বেতন (ট্যাপ করে পরিশোধ চিহ্নিত করুন)</h3><div class="months">${MON.map((m,i)=>`<div class="m ${s.pm.includes(i)?'p':''}" onclick="tm(${s.id},${i})">${m}<small>${s.pm.includes(i)?'পরিশোধিত':i<=cm?'বকেয়া':'আসন্ন'}</small></div>`).join('')}</div></div>
+ <div class="card"><h3>অন্যান্য ফি (জরিমানা, পরীক্ষা ফি ইত্যাদি)</h3><div class="row"><select id="ct">${CH.map(x=>`<option>${x}</option>`).join('')}</select><input id="ca" type="number" placeholder="টাকা" style="width:100px"><button class="btn o" onclick="addC(${s.id})">যোগ</button></div>
+ <table>${s.ch.map((x,i)=>`<tr><td>${x.t}</td><td>${x.amt}৳</td><td><span class="pr" style="background:${x.p?'var(--g)':'var(--r)'}" onclick="S(${s.id}).ch[${i}].p=!S(${s.id}).ch[${i}].p;save();R()" style="cursor:pointer">${x.p?'পরিশোধিত':'বকেয়া'}</span></td><td><button class="btn r" onclick="S(${s.id}).ch.splice(${i},1);save();R()">✕</button></td></tr>`).join('')}</table></div>
+ <div class="due">⚠️ বকেয়া বক্স<br><b>${bn(d.tot)} ৳</b><br>বকেয়া মাস: ${d.mo.map(i=>MON[i]).join(', ')||'নেই'}<br>বকেয়া ফি: ${d.c.map(x=>x.t+' '+x.amt+'৳').join(', ')||'নেই'}<br>মোট পরিশোধিত: ${bn(paid)}৳<div class="row">${d.tot?links(s.ph,dmsg(s)):''}</div></div>`},
+due(){const l=D.st.filter(s=>dues(s).tot>0);return `<div class="card ov"><h3>বকেয়া তালিকা</h3><table>${l.map(s=>{const d=dues(s);return `<tr><td>${s.roll}. ${s.name} (${s.cls})</td><td>${d.mo.map(i=>MON[i]).join(', ')}${d.c.length?' + '+d.c.map(x=>x.t).join(', '):''}</td><td><b style="color:var(--r)">${d.tot}৳</b></td><td>${links(s.ph,dmsg(s))}</td></tr>`}).join('')||'<tr><td>কোনো বকেয়া নেই 🎉</td></tr>'}</table></div>`},
+m(){return `<div class="card"><h3>অভিভাবকদের মেসেজ / নোটিশ</h3><textarea id="mt" rows="4" style="width:100%" placeholder="নোটিশ লিখুন…"></textarea><p>প্রতিটি অভিভাবকের জন্য পাঠান:</p><table>${D.st.map(s=>`<tr><td>${s.name}</td><td>${s.ph}</td><td><a class="btn g" onclick="this.href=sms('${s.ph}',$('mt').value)">SMS</a> <a class="btn" target="_blank" onclick="this.href=wa('${s.ph}',$('mt').value)">WhatsApp</a></td></tr>`).join('')}</table></div>`},
+i(){const l=D.st.filter(s=>ic=='সব'||s.cls==ic);return `<div class="row np"><select onchange="ic=this.value;R()">${['সব','৬','৭','৮','৯','১০'].map(x=>`<option ${x==ic?'selected':''}>${x}</option>`).join('')}</select><button class="btn" onclick="print()">🖨️ প্রিন্ট</button></div><div class="ids">${l.map(s=>`<div class="id"><div class="h">শ্রীপুর প্রসন্ন একাডেমি<br><small>স্মার্ট আইডি কার্ড</small></div><div class="av">${s.img?`<img src="${s.img}" style="width:64px;height:64px;border-radius:50%;object-fit:cover">`:s.name[0]}</div><p><b>${s.name}</b></p><p>শ্রেণি: ${s.cls} | রোল: ${s.roll}</p><p>অভিভাবক: ${s.ph}</p><div class="q" data-q="SPA|${s.id}|${s.name}|${s.cls}|${s.roll}"></div><p style="font-size:11px">ID: SPA-${s.id}</p></div>`).join('')}</div>`}};
+let pend='',stream=null,raf=0,last='',lastT=0;
+const th=s=>s.img?`<img src="${s.img}" style="width:32px;height:32px;border-radius:50%;object-fit:cover;vertical-align:middle">`:'';
+function pickImg(inp,cb){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),z=Math.min(1,200/Math.max(im.width,im.height));c.width=im.width*z;c.height=im.height*z;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(f)}
+V.q=()=>`<div class="card"><h3>📷 QR স্ক্যান করে হাজিরা</h3><p>আইডি কার্ডের QR কোড ক্যামেরার সামনে ধরুন। স্ক্যান হলেই শিক্ষার্থী "উপস্থিত" হয়ে যাবে।</p><button class="btn g" onclick="startScan()">ক্যামেরা চালু করুন</button> <button class="btn r" onclick="stopScan()">বন্ধ করুন</button><div style="max-width:360px;margin:10px 0"><video id="vid" playsinline muted style="width:100%;border-radius:12px;background:#000"></video></div><div id="sm" style="font-size:18px;font-weight:600">অপেক্ষায়…</div></div><div class="card ov"><h3>আজকের স্ক্যান তালিকা</h3><table id="sl"></table></div>`;
+function stopScan(){
+ cancelAnimationFrame(raf);raf=0;
+ if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+ const v=$('vid');if(v){v.pause();v.srcObject=null}
+}
+async function startScan(){
+ const v=$('vid'),m=$('sm');if(!v||!m)return;
+ stopScan();last='';lastT=0;m.textContent='ক্যামেরার অনুমতি নেওয়া হচ্ছে…';
+ if(!window.isSecureContext && location.hostname!=='localhost' && location.hostname!=='127.0.0.1'){
+  m.textContent='❌ নিরাপদ HTTPS লিংক দরকার। GitHub Pages বা Netlify লিংকে খুলুন।';return;
+ }
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+  m.textContent='❌ এই ব্রাউজারে ক্যামেরা সুবিধা নেই। Chrome-এ HTTPS লিংক খুলুন।';return;
+ }
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}});
+  v.srcObject=stream;v.setAttribute('playsinline','');v.muted=true;
+  await new Promise((resolve,reject)=>{if(v.readyState>=1&&v.videoWidth){resolve();return}v.onloadedmetadata=()=>resolve();setTimeout(()=>reject(new Error('ভিডিও চালু হতে সময় শেষ')),10000)});
+  await v.play();m.textContent='📷 QR কোড ক্যামেরার সামনে ধরুন…';
+ }catch(e){
+  stopScan();m.textContent='❌ ক্যামেরা চালু হয়নি। ব্রাউজারের Site settings থেকে Camera Allow করুন এবং HTTPS লিংক ব্যবহার করুন।';return;
+ }
+ let detector=null;try{if('BarcodeDetector' in window)detector=new BarcodeDetector({formats:['qr_code']})}catch(e){}
+ const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+ let busy=false,stopped=false;
+ const loop=async()=>{
+  if(!stream||stopped)return;
+  if(busy){raf=requestAnimationFrame(loop);return}
+  busy=true;
+  try{
+   let value='';
+   if(detector){try{const hits=await detector.detect(v);if(hits&&hits.length)value=hits[0].rawValue||''}catch(e){detector=null}}
+   if(!value&&window.jsQR&&v.videoWidth&&v.videoHeight){
+    const scale=Math.min(1,900/v.videoWidth);cv.width=Math.round(v.videoWidth*scale);cv.height=Math.round(v.videoHeight*scale);
+    cx.drawImage(v,0,0,cv.width,cv.height);
+    const pixels=cx.getImageData(0,0,cv.width,cv.height);
+    const hit=jsQR(pixels.data,pixels.width,pixels.height,{inversionAttempts:'attemptBoth'});
+    if(hit)value=hit.data;
+   }
+   if(value)got(value);
+  }catch(e){}
+  finally{busy=false;if(stream&&!stopped)raf=requestAnimationFrame(loop)}
+ };
+ loop();
+}
+function got(t){const n=Date.now();if(t==last&&n-lastT<3000)return;last=t;lastT=n;const p=t.split('|'),s=p[0]=='SPA'&&S(p[1]);
+ if(!s){$('sm').textContent='❌ অচেনা QR কোড';return}
+ (D.att[today]=D.att[today]||{})[s.id]='P';save();if(navigator.vibrate)navigator.vibrate(150);
+ $('sm').innerHTML='✅ '+s.name+' (শ্রেণি '+s.cls+', রোল '+s.roll+') উপস্থিত';
+ $('sl').insertAdjacentHTML('afterbegin',`<tr><td>${new Date().toLocaleTimeString('bn-BD')}</td><td>${th(s)} ${s.name}</td><td>${links(s.ph,'শ্রীপুর প্রসন্ন একাডেমি: আপনার সন্তান '+s.name+' আজ উপস্থিত আছে।')}</td></tr>`)}
+function qr(){document.querySelectorAll('.q').forEach(e=>{e.innerHTML='';try{if(typeof QRCode==='undefined')throw new Error('QRCode library unavailable');new QRCode(e,{text:e.dataset.q,width:110,height:110,correctLevel:QRCode.CorrectLevel.M})}catch(x){e.textContent='QR তৈরি হয়নি—ইন্টারনেট সংযোগ পরীক্ষা করুন';e.style.fontSize='11px'}})}
+function addS(){const n=$('n').value.trim();if(!n)return;D.st.push({id:Date.now()%1e9,name:n,cls:$('c').value,roll:+$('r').value||D.st.length+1,ph:$('p').value,mf:+$('f').value||300,pm:[],ch:[],img:pend});pend='';save();R()}
+function delS(id){if(confirm('মুছে ফেলবেন?')){D.st=D.st.filter(s=>s.id!=id);save();R()}}
+function at(id,v){(D.att[today]=D.att[today]||{})[id]=v;save();R()}
+function allP(){D.st.forEach(s=>(D.att[today]=D.att[today]||{})[s.id]='P');save();R()}
+function tm(id,i){const s=S(id);s.pm=s.pm.includes(i)?s.pm.filter(x=>x!=i):[...s.pm,i];save();R()}
+function addC(id){const a=+$('ca').value;if(!a)return;S(id).ch.push({t:$('ct').value,amt:a,p:false});save();R()}
+R();
+</script></body></html>
